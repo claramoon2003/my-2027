@@ -1,0 +1,37 @@
+MY 2027 — INSTALAÇÃO COMO APLICATIVO NO ANDROID
+
+IMPORTANTE
+Este pacote cria a camada instalável (PWA) com ícone próprio. O aplicativo e os dados continuam no seu Google Apps Script/Planilha. Para a camada PWA funcionar, os arquivos precisam ficar publicados em um endereço HTTPS. O caminho deste pacote usa GitHub Pages gratuito.
+
+PARTE 1 — ATUALIZAR O APPS SCRIPT (SEM APAGAR A PLANILHA)
+1. Abra o projeto Apps Script que já publica o My 2027.
+2. Abra o arquivo Code.gs.
+3. Substitua TODO o conteúdo pelo arquivo Code.gs deste pacote. Ele é o seu código atual, com uma única alteração na função doGet: permitir a exibição dentro do site instalável.
+4. NÃO substitua o arquivo Index.html do Apps Script. Mantenha o Index.html atual, com todos os recursos do app.
+5. Clique em Salvar.
+6. Clique em Implantar > Gerenciar implantações.
+7. Clique no lápis da implantação existente, escolha Nova versão e clique em Implantar. Mantenha a implantação existente. A URL /exec permanece a mesma.
+
+PARTE 2 — PUBLICAR A CAMADA INSTALÁVEL NO GITHUB PAGES
+1. Entre em https://github.com/ e crie uma conta ou entre na sua conta.
+2. Crie um repositório novo chamado exatamente my-2027. Marque Public. Não adicione README, licença ou .gitignore.
+3. Abra o repositório e clique em Add file > Upload files.
+4. Extraia o ZIP deste pacote no computador.
+5. Envie os arquivos e a pasta icons que estão DENTRO da pasta My2027_PWA_Instalacao. Envie index.html, manifest.webmanifest, service-worker.js e a pasta icons. Pode enviar também os outros arquivos para guardar cópia, mas eles não são necessários para o site.
+6. Clique em Commit changes.
+7. No repositório, abra Settings > Pages.
+8. Em Build and deployment, escolha Deploy from a branch. Em Branch, escolha main e /(root). Clique Save.
+9. Aguarde o GitHub publicar. O endereço será https://SEU-USUARIO.github.io/my-2027/ (troque SEU-USUARIO pelo seu nome de usuário do GitHub).
+
+PARTE 3 — INSTALAR NO CELULAR
+1. Abra o endereço do GitHub Pages no Google Chrome do Android.
+2. Aguarde o My 2027 carregar dentro da página. Entre na sua conta Google se for solicitado.
+3. Toque em “Instalar My 2027” se o botão aparecer. Se não aparecer, abra o menu ⋮ do Chrome e escolha Instalar app ou Adicionar à tela inicial.
+4. Confirme. O My 2027 deverá aparecer na tela inicial com o ícone rosa.
+
+OBSERVAÇÕES IMPORTANTES
+- A instalação PWA usa um endereço GitHub Pages separado; a URL antiga /exec continua existindo e pode continuar sendo usada no computador.
+- O botão e o ícone só ficam disponíveis depois de publicar a camada no GitHub Pages.
+- O service worker guarda apenas a estrutura básica de instalação. O conteúdo e os dados do organizador continuam dependendo da internet e do Google Apps Script.
+- Se o Google impedir a sessão dentro da moldura do navegador, abra a URL /exec diretamente no Chrome, faça login e depois volte ao endereço GitHub Pages. O comportamento de login precisa ser testado no seu aparelho.
+- Não apague a planilha nem a implantação existente.
